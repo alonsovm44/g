@@ -1,6 +1,8 @@
 mod cmd_explain;
+mod cmd_log;
 mod cmd_save;
 mod cmd_status;
+mod cmd_switch;
 mod cmd_undo;
 mod git;
 
@@ -27,6 +29,17 @@ enum Commands {
     Undo,
     /// Explain your recent actions in plain English
     Explain,
+    /// Show a human-readable commit log
+    Log {
+        /// Tell the project story in plain English
+        #[arg(long)]
+        story: bool,
+    },
+    /// Switch to a branch (creates it if needed)
+    Switch {
+        /// Branch name to switch to
+        branch: String,
+    },
 }
 
 fn main() {
@@ -46,6 +59,8 @@ fn main() {
         Some(Commands::Save { message }) => cmd_save::run(&message),
         Some(Commands::Undo) => cmd_undo::run(),
         Some(Commands::Explain) => cmd_explain::run(),
+        Some(Commands::Log { story }) => cmd_log::run(story),
+        Some(Commands::Switch { branch }) => cmd_switch::run(&branch),
         None => {
             // Default to status when no command is given
             cmd_status::run();

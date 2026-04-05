@@ -167,6 +167,11 @@ pub fn recent_log(count: usize) -> Vec<LogEntry> {
         .collect()
 }
 
+pub fn branch_exists(name: &str) -> bool {
+    let result = run(&["rev-parse", "--verify", name]);
+    result.success
+}
+
 pub fn last_action_type() -> Option<String> {
     // Check reflog for last action
     let result = run(&["reflog", "-1", "--pretty=format:%gs"]);
