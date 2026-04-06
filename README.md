@@ -7,7 +7,8 @@
 [![Rust](https://img.shields.io/badge/built%20with-Rust-orange?style=flat-square&logo=rust)](https://www.rust-lang.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](http://makeapullrequest.com)
-[![GitHub stars](https://img.shields.io/github/stars/yourusername/g?style=flat-square)](https://github.com/alonsovm44/g/stargazers)
+[![crates.io](https://img.shields.io/crates/v/g-cli?style=flat-square&color=orange)](https://crates.io/crates/g-cli)
+[![GitHub stars](https://img.shields.io/github/stars/alonsovm44/g?style=flat-square)](https://github.com/alonsovm44/g/stargazers)
 
 <br />
 
@@ -53,10 +54,10 @@ That's it. No Googling. No panic. Just tell Git what you want.
 
 ```bash
 # With Cargo (Rust toolchain)
-cargo install g
+cargo install g-cli
 
 # Or build from source
-git clone https://github.com/yourusername/g.git
+git clone https://github.com/alonsovm44/g.git
 cd g
 cargo build --release
 cp target/release/g /usr/local/bin/  # or C:\Tools\ on Windows

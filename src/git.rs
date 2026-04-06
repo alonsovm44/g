@@ -135,6 +135,7 @@ pub fn ahead_behind() -> Option<(usize, usize)> {
 }
 
 pub struct LogEntry {
+    #[allow(dead_code)]
     pub hash: String,
     pub subject: String,
     pub relative_time: String,
