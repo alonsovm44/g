@@ -1,0 +1,17 @@
+digraph repo {
+  rankdir=TB;
+  bgcolor="#0d1117";
+  node [style=filled, fontname="Consolas,monospace", fontsize=10];
+  edge [color="#8b949e"];
+
+  "d80c2dcef4f11966e7cd319ceda5638b61928af7" [label="d80c2dc testing branching" shape=box fillcolor="#238636" fontcolor="#ffffff" color="#3fb950"];
+  "branch_master" [label="master" shape=ellipse fillcolor="#1f6feb" fontcolor="#ffffff" color="#1f6feb" fontsize=11 style="filled,bold"];
+  "branch_master" -> "d80c2dcef4f11966e7cd319ceda5638b61928af7" [style=dashed color="#1f6feb"];
+  "branch_new" [label="new" shape=ellipse fillcolor="#238636" fontcolor="#ffffff" color="#238636" fontsize=11 style="filled,bold"];
+  "branch_new" -> "d80c2dcef4f11966e7cd319ceda5638b61928af7" [style=dashed color="#238636"];
+  "HEAD" [label="HEAD" shape=diamond fillcolor="#f0883e" fontcolor="#ffffff" color="#f0883e" fontsize=11 style="filled,bold"];
+  "HEAD" -> "d80c2dcef4f11966e7cd319ceda5638b61928af7" [style=dashed color="#f0883e"];
+  "e2d86289a1ed17d683df06f3e78baa61d9fc8ac6" [label="e2d8628 new commit" shape=box fillcolor="#161b22" fontcolor="#c9d1d9" color="#30363d"];
+
+  "d80c2dcef4f11966e7cd319ceda5638b61928af7" -> "e2d86289a1ed17d683df06f3e78baa61d9fc8ac6";
+}

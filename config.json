@@ -1,0 +1,13 @@
+{
+    "local":  {
+                  "model_id":  "qwen2.5-coder:latest",
+                  "api_url":  "http://localhost:11434/api/generate"
+              },
+    "cloud":  {
+                  "protocol":  "openai",
+                  "api_key":  "",
+                  "api_url":  "https://api.openai.com/v1/chat/completions",
+                  "model_id":  "gpt-4o"
+              },
+    "max_retries":  15
+}

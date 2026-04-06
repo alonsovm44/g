@@ -1,5 +1,6 @@
 mod cmd_explain;
 mod cmd_log;
+mod cmd_map;
 mod cmd_save;
 mod cmd_status;
 mod cmd_switch;
@@ -40,6 +41,15 @@ enum Commands {
         /// Branch name to switch to
         branch: String,
     },
+    /// Export repo history as a Graphviz .dot file
+    Map {
+        /// Output file path (default: repo-map.dot)
+        #[arg(short, long)]
+        output: Option<String>,
+        /// Max commits to include
+        #[arg(long, default_value = "50")]
+        max_commits: usize,
+    },
 }
 
 fn main() {
@@ -61,6 +71,7 @@ fn main() {
         Some(Commands::Explain) => cmd_explain::run(),
         Some(Commands::Log { story }) => cmd_log::run(story),
         Some(Commands::Switch { branch }) => cmd_switch::run(&branch),
+        Some(Commands::Map { output, max_commits }) => cmd_map::run(output, max_commits),
         None => {
             // Default to status when no command is given
             cmd_status::run();

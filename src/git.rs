@@ -172,6 +172,76 @@ pub fn branch_exists(name: &str) -> bool {
     result.success
 }
 
+pub struct GraphCommit {
+    pub hash: String,
+    pub short_hash: String,
+    pub subject: String,
+    pub parents: Vec<String>,
+}
+
+pub fn commit_graph(max_count: usize) -> Vec<GraphCommit> {
+    let n = format!("-{}", max_count);
+    // %H = full hash, %h = short hash, %s = subject, %P = parent full hashes
+    let result = run(&["log", "--all", &n, "--pretty=format:%H|%h|%s|%P"]);
+    if !result.success || result.stdout.is_empty() {
+        return vec![];
+    }
+
+    result
+        .stdout
+        .lines()
+        .filter_map(|line| {
+            let parts: Vec<&str> = line.splitn(4, '|').collect();
+            if parts.len() < 4 {
+                return None;
+            }
+            let parents: Vec<String> = parts[3]
+                .split_whitespace()
+                .map(|s| s.to_string())
+                .collect();
+            Some(GraphCommit {
+                hash: parts[0].to_string(),
+                short_hash: parts[1].to_string(),
+                subject: parts[2].to_string(),
+                parents,
+            })
+        })
+        .collect()
+}
+
+/// Returns a map of full commit hash -> list of branch names pointing at it
+pub fn branch_tips() -> Vec<(String, String)> {
+    let result = run(&[
+        "for-each-ref",
+        "--format=%(objectname) %(refname:short)",
+        "refs/heads/",
+    ]);
+    if !result.success || result.stdout.is_empty() {
+        return vec![];
+    }
+    result
+        .stdout
+        .lines()
+        .filter_map(|line| {
+            let parts: Vec<&str> = line.splitn(2, ' ').collect();
+            if parts.len() == 2 {
+                Some((parts[0].to_string(), parts[1].to_string()))
+            } else {
+                None
+            }
+        })
+        .collect()
+}
+
+pub fn head_hash() -> Option<String> {
+    let result = run(&["rev-parse", "HEAD"]);
+    if result.success && !result.stdout.is_empty() {
+        Some(result.stdout)
+    } else {
+        None
+    }
+}
+
 pub fn last_action_type() -> Option<String> {
     // Check reflog for last action
     let result = run(&["reflog", "-1", "--pretty=format:%gs"]);
