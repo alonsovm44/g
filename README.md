@@ -7,25 +7,21 @@
 [![Rust](https://img.shields.io/badge/built%20with-Rust-orange?style=flat-square&logo=rust)](https://www.rust-lang.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](http://makeapullrequest.com)
-[![GitHub stars](https://img.shields.io/github/stars/yourusername/g?style=flat-square)](https://github.com/yourusername/g/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/yourusername/g?style=flat-square)](https://github.com/alonsovm44/g/stargazers)
 
 <br />
 
-<img width="600" alt="g demo" src="https://via.placeholder.com/600x340/0d1117/58a6ff?text=g+status+%E2%80%A2+g+save+%E2%80%A2+g+undo">
+*A CLI wrapper that makes Git feel easier than ever*
 
-<br />
-
-*A CLI wrapper that makes Git feel like a conversation, not a puzzle.*
-
-[Install](#-install) · [Quick Start](#-quick-start) · [Commands](#-commands) · [Why g?](#-why-g)
+[Install](#install) · [Quick Start](#quick-start) · [Commands](#-commands) · [Why g?](#-why-g) · [Demos](#-demos)
 
 </div>
 
 ---
 
-## 😱 You just committed your API keys.
+## The problem: 😱 You just committed your API keys.
 
-You accidentally committed a `.env` file with all your API keys. Or a 200MB binary. Your heart sinks. You Google *"how to undo git commit"* and get 47 different StackOverflow answers with `reset`, `revert`, `--soft`, `--hard`, `--mixed`, `HEAD~1`, `ORIG_HEAD`...
+You accidentally committed a `.env` file with all your API keys. Or a 200MB binary. Or both. You Google *"how to undo git commit"* and get 47 different StackOverflow answers with `reset`, `revert`, `--soft`, `--hard`, `--mixed`, `HEAD~1`, `ORIG_HEAD`...
 
 **With `g`?**
 
@@ -53,7 +49,7 @@ That's it. No Googling. No panic. Just tell Git what you want.
 
 ---
 
-## ⚡ Install
+## Install
 
 ```bash
 # With Cargo (Rust toolchain)
@@ -77,7 +73,7 @@ cp target/release/g /usr/local/bin/  # or C:\Tools\ on Windows
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
 g                    # Show friendly status (default)
@@ -400,6 +396,25 @@ Most Git wrappers just alias commands. They don't actually help you *understand*
 | `g stash list` | List all stashes |
 | `g clean` | Prune merged/stale branches safely |
 | `g map` | Export repo graph as Graphviz `.dot` |
+
+---
+
+## 🎬 Demos
+
+| | |
+|---|---|
+| **😱 "You just committed your API keys."** | **⚡ Your entire daily workflow** |
+| `g undo` saves you in 5 seconds. No Googling. | `g` → `g save` → `g push`. That's your whole morning. |
+| ![g undo demo](casts/demo1.gif) | ![g daily flow demo](casts/demo2.gif) |
+
+<div align="center">
+
+| **🕰️ The Git time machine** |
+|---|
+| It's Friday. Something broke. `g undo --list` lets you pick any point to rewind to. |
+| ![g time machine demo](casts/demo3.gif) |
+
+</div>
 
 ---
 
