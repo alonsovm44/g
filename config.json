@@ -1,13 +1,13 @@
 {
-    "local":  {
-                  "model_id":  "qwen2.5-coder:latest",
-                  "api_url":  "http://localhost:11434/api/generate"
-              },
-    "cloud":  {
-                  "protocol":  "openai",
-                  "api_key":  "",
-                  "api_url":  "https://api.openai.com/v1/chat/completions",
-                  "model_id":  "gpt-4o"
-              },
-    "max_retries":  15
+    "cloud": {
+        "api_key": "apf_vjmm7797fwnnfop82479hh8y",
+        "api_url": "https://apifreellm.com/api/v1/chat",
+        "model_id": "gpt-4o",
+        "protocol": "openai"
+    },
+    "local": {
+        "api_url": "http://localhost:11434/api/generate",
+        "model_id": "qwen2.5-coder:3b"
+    },
+    "max_retries": 10
 }
